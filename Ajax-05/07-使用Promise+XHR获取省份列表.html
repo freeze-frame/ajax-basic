@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>案例_使用Promise+XHR_获取省份列表</title>
+</head>
+
+<body>
+  <p class="my-p"></p>
+  <script>
+    /**
+     * 目标：使用Promise管理XHR请求省份列表
+     *  1. 创建Promise对象
+     *  2. 执行XHR异步代码，获取省份列表
+     *  3. 关联成功或失败函数，做后续处理
+    */
+     //1. 创建Promise对象
+     const p=new Promise((resovle,reject)=>{
+       // 执行XHR异步代码，获取省份列表
+       //1.1 创建XHR对象
+       const xhr=new XMLHttpRequest()
+       //1.2 设置请求地址
+       xhr.open('GET','https://hmajax.itheima.net/api/provinces')
+       //1.3 监听状态变化
+       xhr.addEventListener('loadend',function(){
+        console.log(xhr.response)
+        if(xhr.status>=200&&xhr.status<300){
+          //1.3.1 传递数据
+        resovle(JSON.parse(xhr.response))
+        }
+        else{
+          //1.3.2 传递错误信息
+          reject(new Error(xhr.response))
+        }
+       })
+       //1.4 发送请求
+       xhr.send()
+     })
+     //2. 关联成功或失败函数，做后续处理
+     p.then(data=>{
+       // 成功获取到数据，做后续处理
+       console.log(data)
+       const list=data.list.join('、')
+       document.querySelector('.my-p').innerHTML=list
+       // 显示省份列表
+     }).catch(err=>{
+       // 请求失败，做错误处理
+       //consol.dir可以以dir形式输出错误信息
+       console.dir(err)
+       document.querySelector('.my-p').innerHTML=err.message
+     })
+  </script>
+</body>
+
+</html>

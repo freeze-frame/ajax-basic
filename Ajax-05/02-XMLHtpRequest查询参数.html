@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XMLHttpRequest_查询参数</title>
+</head>
+
+<body>
+  <div class="city">
+  </div>
+  <script>
+    /**
+     * 目标：使用XHR携带查询参数，展示某个省下属的城市列表
+    */
+    // 1.创建XHR对象
+    var xhr = new XMLHttpRequest()
+    // 2.设置请求方式和请求地址,并设置查询参数
+    xhr.open('GET', 'https://hmajax.itheima.net/api/city?pname=山东省')
+    // 3.监听响应状态变化
+    xhr.addEventListener('loadend', function() {
+      console.log(xhr.response)
+      // 解析响应数据，获取城市列表
+      const cityList=JSON.parse(xhr.response)
+      // 展示城市列表
+      document.querySelector('.city').innerHTML = cityList.list
+      })
+    // 4.发送请求
+    xhr.send();
+  </script>
+</body>
+
+</html>

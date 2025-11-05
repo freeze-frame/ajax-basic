@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>url查询参数</title>
+</head>
+<body>
+  <!-- axios的请求配置 -->
+  <!-- <p class="city"></p>
+  <button class="btn">发送请求</button>
+  <script src="./js/axios.js"></script>
+  <script>
+    axios({
+      //请求路径
+      url:'http://hmajax.itheima.net/api/city',
+      //请求参数（键值对）
+      params:{
+        pname:'江西省'
+      }
+    }).then(res=>{
+      document.querySelector('.btn').addEventListener('click',()=>{
+        console.log(res.data.list);
+        document.querySelector('.city').innerHTML =res.data.list.join('、');
+      })
+    })
+  </script> -->
+
+  <!-- 省份/直辖市名字<br><input type="text" name="pro" id="pro"><br>
+  城市名字<br><input type="text" name="city" id="city"><br><br>
+  <button class="btn">查询</button><br>
+  查询列表：
+  <ul class="list">
+  </ul>
+  <script src="./js/axios.js"></script>
+  <script>
+    document.querySelector('.btn').addEventListener('click',()=>{ 
+      const pname=document.querySelector('#pro').value;
+      const cname=document.querySelector('#city').value;
+      console.log(pname,cname);
+      axios({
+        url:'http://hmajax.itheima.net/api/city',
+        params:{
+          pname:pname,
+          cname:cname
+        }
+      }).then(res=>{
+        console.log(res.data.list);
+        document.querySelector('.list').innerHTML=res.data.list.map(item=>`<li>${item}</li>`).join('');
+      })
+    })
+  </script> -->
+
+  <form action="javascript:;" class="ex-form">
+    用户名：<input type="text" name="username" id="username">
+    密码：<input type="password" name="password" id="password">
+    <button class="btn">注册</button>
+  </form>
+  <script src="./js/axios.js"></script>
+  <script src="./lib/form-serialize.js"></script>
+  <script>
+    document.querySelector('.btn').addEventListener('click',()=>{
+      /* 使用form-serialize.js插件快速手机表单元素的值 */
+        /**
+       * 2. 使用serialize函数，快速收集表单元素的值
+       * 参数1：要获取哪个表单的数据
+       *  表单元素设置name属性，值会作为对象的属性名
+       *  建议name属性的值，最好和接口文档参数名一致
+       * 参数2：配置对象
+       *  hash 设置获取数据结构
+       *    - true：JS对象（推荐）一般请求体里提交给服务器
+       *    - false: 查询字符串
+       *  empty 设置是否获取空值
+       *    - true: 获取空值（推荐）数据结构和标签结构一致
+       *    - false：不获取空值
+      */
+      const form=document.querySelector('.ex-form');
+      const data=serialize(form,{hash:true,empty:true});
+      console.log(data);
+      /* const username=document.querySelector('#username').value;
+      const password=document.querySelector('#password').value;
+      console.log(username,password); */
+      axios({
+        url:'http://hmajax.itheima.net/api/register',
+        method:'POST',
+        data:{
+          username:username,
+          password:password
+        }
+      }).then(res=>{
+        console.log(res.data);
+      }).catch(err=>{
+        alert(err.response.data.message);
+      })
+    })
+  </script>
+</body>
+</html>

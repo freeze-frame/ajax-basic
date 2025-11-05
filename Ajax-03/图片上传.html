@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片上传</title>
+</head>
+<body>
+  <!-- 图片上传
+      1.选择图片
+      2.FormData对象
+      3.调用上传接口 -->
+  <input type="file" class="upload" name="file" id="">
+  <br>
+  <!-- 渲染上传的图片 -->
+   <img src="" alt="出错了" width="300px" class="uploadImg">
+
+  <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.2.0/axios.min.js"></script>
+  <script>
+    let imgUrl=''
+    // 选择图片
+    //此处若方法为箭头函数，this指向window；若为normal函数，this指向document.querySelector('.upload')
+    document.querySelector('.upload').addEventListener('change',function() {
+      console.log(this.files[0])
+      const file=this.files[0]
+      //body参数为multipart/form-data类型，需要用FormData对象封装文件
+      //FormData对象用于将表单数据转换为适合发送给服务器的格式,常用于文件上传
+      const formData=new FormData()
+      //FormData.append(参数1，参数2) 
+      // 参数1是接口文档中要求的参数名
+      // 参数2是提交给服务器的数据（常用的是文件）
+      formData.append('img',file)//将文件添加到FormData对象中
+      console.log(formData)
+      //调用上传接口
+      axios({
+        url:'https://hmajax.itheima.net/api/uploadimg',
+        method:'post',
+        data:formData,
+      }).then(res=>{
+        console.log(res.data.data.url)
+        imgUrl=res.data.data.url
+        //渲染上传的图片
+        document.querySelector('.uploadImg').src=imgUrl
+      })
+    })
+  </script>
+</body>
+</html>

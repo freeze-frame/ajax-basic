@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>axios的基本使用</title>
+</head>
+<body>
+  <p class="province">
+
+  </p>
+  <button class="btn">发送请求</button>
+  <script src="./js/axios.js"></script>
+  <script>
+    document.querySelector('.btn').addEventListener('click',()=>{
+      /* console.log('点击了按钮'); */
+      //通过axios获取省份数据并渲染
+      //1.调用axios函数
+      axios({
+        //2.配置axios请求参数
+        url:'http://hmajax.itheima.net/api/province'
+      }).then(res=>{
+        // console.log(res);
+        //3.获取数据并渲染
+        // console.log(res.data);
+        // const proList=res.data.list;
+        // console.log(proList);
+        document.querySelector('.province').innerHTML=res.data.list;
+    });
+    })
+  </script>
+</body>
+</html>
